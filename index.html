@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- BASIC SETTINGS -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f5dce3">
+    <meta name="description" content="A special birthday surprise made with love for Thea, celebrating her eighteenth birthday.">
+
+    <title>An Unforgettable Chapter for Thea</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background-overlay" aria-hidden="true"></div>
+
+    <main>
+
+        <!-- =================================
+             SCREEN 1: HOMEPAGE
+        ================================== -->
+
+        <section class="screen active" id="homeScreen" aria-labelledby="homeTitle">
+
+            <div class="main-card">
+
+                <div class="top-label">
+                    A SPECIAL CELEBRATION
+                </div>
+
+                <div class="sparkle" aria-hidden="true">
+                    ✧ ♡ ✧
+                </div>
+
+                <p class="intro-text">
+                    A beautiful day for a beautiful soul
+                </p>
+
+                <h1 id="homeTitle">
+                    Happy <span>18th</span> Birthday,
+                    <strong>Thea!</strong>
+                </h1>
+
+                <div class="heart-divider" aria-hidden="true">
+                    ───── ♡ ─────
+                </div>
+
+                <p class="home-message">
+                    Another year, another chapter,<br>
+                    and I'm so grateful to have you in my life.
+                </p>
+
+                <p class="date-text">
+                    DECEMBER 2026 · MADE WITH LOVE
+                </p>
+
+                <!-- TAP ME BUTTON -->
+                <button
+                    type="button"
+                    class="main-button"
+                    id="tapMeButton"
+                    onclick="
+                        document.querySelectorAll('.screen').forEach(function(screen) {
+                            screen.classList.remove('active');
+                        });
+
+                        document.getElementById('cakeScreen').classList.add('active');
+
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+
+                        var birthdayMusic = document.getElementById('birthdayMusic');
+
+                        if (birthdayMusic) {
+                            birthdayMusic.muted = false;
+                            birthdayMusic.volume = 0.7;
+
+                            birthdayMusic.play().catch(function(error) {
+                                console.log('Music playback was blocked:', error);
+                            });
+                        }
+                    "
+                >
+                    TAP ME ♡
+                </button>
+
+            </div>
+
+            <div class="bottom-note">
+                MADE ESPECIALLY FOR YOU, THEA
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SCREEN 2: BIRTHDAY CAKE
+        ================================== -->
+
+        <section class="screen" id="cakeScreen" aria-labelledby="cakeTitle">
+
+            <div class="surprise-card">
+
+                <p class="section-label">
+                    A LITTLE BIRTHDAY SURPRISE
+                </p>
+
+                <h2 id="cakeTitle">
+                    Make a Wish, Thea! ♡
+                </h2>
+
+                <p class="cake-message">
+                    Today is all about celebrating you.
+                </p>
+
+                <!-- CAKE -->
+                <div class="cake-container">
+
+                    <div class="cake-image-wrap">
+
+                        <img
+                            src="assets/images/thea-cake.png"
+                            alt="A beautiful pink vintage birthday cake"
+                            class="cake-image"
+                            fetchpriority="high"
+                        >
+
+                        <!-- CANDLE FLAME -->
+                        <div
+                            class="flame"
+                            id="candle-flame"
+                            aria-hidden="true"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+                <p class="cake-caption">
+                    A little wish for your eighteenth chapter. ♡
+                </p>
+
+                <!-- WISH INSTRUCTIONS -->
+                <div class="wish-area" id="wish-area">
+
+                    <p class="wish-instruction">
+                        Close your eyes, make a wish,<br>
+                        and tap the button when you're ready.
+                    </p>
+
+                    <button type="button" class="wish-button" id="wishButton">
+                        MAKE A WISH ♡
+                    </button>
+
+                </div>
+
+                <!-- COUNTDOWN -->
+                <div class="countdown" id="countdown" aria-live="polite">
+
+                    <p class="countdown-label">
+                        YOUR WISH IS ON ITS WAY...
+                    </p>
+
+                    <span id="countdownNumber">5</span>
+
+                </div>
+
+                <!-- CELEBRATION MESSAGE -->
+                <div class="celebration-message" id="celebrationMessage" aria-live="polite">
+
+                    <h2>
+                        YOUR WISHES DESERVE TO COME TRUE! ♡
+                    </h2>
+
+                    <p>
+                        Happy 18th Birthday, Thea!
+                    </p>
+
+                </div>
+
+                <!-- CONFETTI -->
+                <div
+                    class="confetti-container"
+                    id="confettiContainer"
+                    aria-hidden="true"
+                ></div>
+
+                <!-- =================================
+                     SURPRISE BUTTONS
+                     ONLY THREE BUTTONS INITIALLY
+                ================================== -->
+
+                <div class="surprise-buttons" id="surpriseButtons">
+
+                    <button type="button" class="secondary-button" id="galleryButton">
+                        MY FAVORITE PICTURES OF US
+                    </button>
+
+                    <button type="button" class="secondary-button" id="reasonsButton">
+                        18 THINGS I LOVE ABOUT YOU ♡
+                    </button>
+
+                    <button type="button" class="secondary-button" id="jarsButton">
+                        18 JARS OF WISHES ♡
+                    </button>
+
+                </div>
+
+
+                <!-- =================================
+                     FINAL UNLOCKABLE LETTER BUTTON
+                     APPEARS AFTER VISITING ALL THREE
+                ================================== -->
+
+                <div class="read-me-unlock" id="readMeUnlock" hidden>
+
+                    <p class="unlock-message">
+                        You've discovered all three little surprises...
+                    </p>
+
+                    <button
+                        type="button"
+                        id="letterButton"
+                        class="special-read-button"
+                    >
+                        ♡ READ ME ♡
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SCREEN 3: PHOTO GALLERY
+        ================================== -->
+
+        <section class="screen" id="galleryScreen" aria-labelledby="galleryTitle">
+
+            <div class="gallery-card">
+
+                <p class="section-label">
+                    LITTLE PIECES OF FOREVER
+                </p>
+
+                <h2 id="galleryTitle">
+                    My Favorite Pictures of Us
+                </h2>
+
+                <p class="gallery-subtitle">
+                    Every picture holds a memory I'll always treasure.
+                </p>
+
+                <!-- PHOTO GALLERY -->
+                <div class="photo-gallery">
+
+                    <div class="photo-frame">
+                        <img
+                            src="assets/images/thea-1.jpg"
+                            alt="A special memory together"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </div>
+
+                    <div class="photo-frame">
+                        <img
+                            src="assets/images/thea-2.jpg"
+                            alt="Another beautiful memory together"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </div>
+
+                    <div class="photo-frame">
+                        <img
+                            src="assets/images/memories.jpg"
+                            alt="A treasured moment from our friendship"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </div>
+
+                </div>
+
+                <p class="gallery-note">
+                    And these are only a few of the memories I hold close. ♡
+                </p>
+
+                <button type="button" class="back-button" data-back="cakeScreen">
+                    ← BACK TO THE SURPRISE
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SCREEN 4: 18 THINGS I LOVE ABOUT YOU
+        ================================== -->
+
+        <section class="screen" id="reasonsScreen" aria-labelledby="reasonsTitle">
+
+            <div class="reasons-card">
+
+                <p class="section-label">
+                    A LITTLE REMINDER FOR YOU
+                </p>
+
+                <h2 id="reasonsTitle">
+                    18 Things I Love About You ♡
+                </h2>
+
+                <p class="reasons-subtitle">
+                    Eighteen little reasons, among countless others,
+                    why I'm grateful to have you in my life.
+                </p>
+
+                <!-- 18 REASON CARDS -->
+                <div class="reasons-grid">
+
+                    <!-- 1 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>01</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>01</span>
+                                <p>I love how kind you are, even in the smallest things.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>02</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>02</span>
+                                <p>I love how you understand me in ways words sometimes cannot explain.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>03</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>03</span>
+                                <p>Your presence alone makes even ordinary days feel special.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>04</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>04</span>
+                                <p>You have such a beautiful heart, and I hope you never forget that.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>05</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>05</span>
+                                <p>I love how you can make me laugh, even on days when I don't feel like smiling.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>06</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>06</span>
+                                <p>You always find ways to show people how much you care.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>07</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>07</span>
+                                <p>I admire how strong you are. Even when life gets difficult, you still choose to fight and keep going. That's something I adore so much about you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>08</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>08</span>
+                                <p>I am so grateful that life gave me a friendship as wonderful as ours.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 9 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>09</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>09</span>
+                                <p>Thank you for being someone I can talk to without having to explain everything.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>10</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>10</span>
+                                <p>Your soul is beautiful, Thea, and I hope the world treats it gently.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 11 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>11</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>11</span>
+                                <p>I treasure every memory we've made, even the simplest ones.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>12</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>12</span>
+                                <p>The comfort of simply knowing you're there.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 13 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>13</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>13</span>
+                                <p>I love how patient and understanding you are with the people around you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 14 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>14</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>14</span>
+                                <p>Everything that makes you uniquely you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 15 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>15</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>15</span>
+                                <p>The way you make people feel loved and appreciated.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 16 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>16</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>16</span>
+                                <p>I hope we never run out of stories to tell and memories to make.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 17 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>17</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>17</span>
+                                <p>My life became a little brighter when you became part of it.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 18 -->
+                    <div class="reason-item">
+                        <div class="reason-inner">
+                            <div class="reason-front">
+                                <span>18</span>
+                                <p>♡</p>
+                                <small>CLICK TO REVEAL</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>18</span>
+                                <p>And lastly, I love you simply because you're you.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="reasons-ending">
+                    And even these eighteen reasons aren't enough
+                    to explain how much you mean to me. ♡
+                </p>
+
+                <button type="button" class="back-button" data-back="cakeScreen">
+                    ← BACK TO THE SURPRISE
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             SCREEN 5: PERSONAL LETTER
+        ================================== -->
+
+        <section class="screen" id="letterScreen" aria-labelledby="letterTitle">
+
+            <div class="letter-card">
+
+                <div class="letter-decoration" aria-hidden="true">
+                    ✿
+                </div>
+
+                <p class="section-label">
+                    A LETTER FROM MY HEART
+                </p>
+
+                <h2 id="letterTitle">
+                    For You, Thea. ♡
+                </h2>
+
+                <!-- LETTER CONTENT -->
+                <div class="letter-content">
+
+                    <p>Dear Thea,</p>
+
+                    <p>Happy 18th Birthday!</p>
+
+                    <p>
+                        I honestly don't know where to begin because there are so many things I want to tell you, and I don't think words will ever be enough to express how grateful I am to have you in my life.
+                    </p>
+
+                    <p>
+                        Sometimes, I find it amazing how someone can come into your life unexpectedly and eventually become someone you cannot imagine your life without. That's what you are to me.
+                    </p>
+
+                    <p>
+                        I am so thankful that life brought us together. Out of all the people I could have met, I am grateful that I met you. You became more than just my best friend. You became my sister by heart, my comfort person, and someone I know I can always count on.
+                    </p>
+
+                    <p>
+                        Thank you for being the kind of person who listens, understands, and stays. Thank you for every time you made me feel that I wasn't alone, especially during the moments when things weren't easy. I'll never forget how you stayed beside me when I needed someone the most. Even seeing you share my sadness reminded me how genuine your heart is.
+                    </p>
+
+                    <p>
+                        I hope you know how much your kindness means to me. You have such a beautiful way of making people feel cared for, and I hope life gives you the same warmth and happiness that you have given to the people around you.
+                    </p>
+
+                    <p>
+                        I know we don't always get to talk or see each other as often as we'd like. But one thing I have always appreciated about us is that even after time passes, nothing feels different when we're together again. And I hope it stays that way, no matter where life takes us.
+                    </p>
+
+                    <p>
+                        As you enter another chapter of your life, I wish you nothing but beautiful opportunities, genuine happiness, answered prayers, and all the love you deserve. I hope you never lose the kindness in your heart, the dreams that keep you going, and the beautiful person that you are.
+                    </p>
+
+                    <p>
+                        And if there's one thing I want you to remember, it's this: I will always be grateful that I got to call you my best friend. No one could ever take your place because the friendship we have will always hold a special place in my heart.
+                    </p>
+
+                    <p>
+                        Happy 18th birthday once again, Thea.
+                    </p>
+
+                    <p>
+                        Here's to more memories, more laughter, more conversations, and many more years of friendship.
+                    </p>
+
+                    <p>
+                        I love you, and I am so, so lucky to have you as my best friend.. muah.
+                    </p>
+
+                    <!-- SIGNATURE -->
+                    <div class="letter-signature">
+
+                        <p>
+                            With all my love and gratitude,
+                        </p>
+
+                        <p>
+                            Your best friend, allyza. ♡
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button type="button" class="back-button" data-back="closingScreen">
+    CONTINUE TO THE FINAL CHAPTER ♡ →
+</button>
+
+            </div>
+
+        </section>
+        <!-- =================================
+             SCREEN 7: THE FINAL CHAPTER
+        ================================== -->
+
+        <section class="screen" id="closingScreen" aria-labelledby="closingTitle">
+
+            <div class="closing-card">
+
+                <!-- DECORATION -->
+                <div class="closing-decoration" aria-hidden="true">
+                    ✿　♡　✿
+                </div>
+
+                <p class="section-label">
+                    A LITTLE SOMETHING MADE JUST FOR YOU
+                </p>
+
+                <h2 id="closingTitle">
+                    My Last Message
+                </h2>
+
+                <p class="closing-subtitle">
+                    An unforgettable chapter for a very special person.
+                </p>
+
+                <div class="closing-divider" aria-hidden="true">
+                    ───── ♡ ─────
+                </div>
+
+                <!-- FINAL LETTER -->
+                <div class="closing-content">
+
+
+                    <p>
+                        If you've made it this far, then you've reached
+                        the final page of this little surprise.
+                        And before this chapter ends, there's something
+                        I want you to know.
+                    </p>
+
+                    <p>
+                        This website was created especially for you.
+                    </p>
+
+                    <p>
+                        I know that a website might seem like a simple gift,
+                        just a collection of pictures, words, and little
+                        surprises. But behind every page, every detail,
+                        every button, and every message is one simple
+                        intention: to make you feel celebrated in a way
+                        that you can keep coming back to.
+                    </p>
+
+                    <p>
+                        I wanted to give you something different.
+                        Something you could open not only on your birthday,
+                        but also on an ordinary day when you need a little
+                        happiness. Something that would remind you that
+                        your life is worth celebrating, that your presence
+                        makes a difference, and that there are people who
+                        wish nothing but beautiful things for you.
+                    </p>
+
+                    <p>
+                        Every part of this website was made with the hope
+                        of making you smile. I wanted to turn a little
+                        corner of the internet into a place dedicated
+                        entirely to celebrating you—not just the occasion
+                        of turning eighteen, but the person you are and
+                        the person you are still becoming.
+                    </p>
+
+                    <p>
+                        Eighteen years.
+                    </p>
+
+                    <p>
+                        Eighteen years of stories that have yet to be told,
+                        places you have yet to discover, dreams waiting
+                        to unfold, and moments that will one day become
+                        memories you'll look back on.
+                    </p>
+
+                    <p>
+                        You may not always notice it, but you have left
+                        little pieces of yourself in the lives of the
+                        people you've met. In shared laughter, unexpected
+                        conversations, ordinary afternoons, and moments
+                        that might have seemed small to you but became
+                        unforgettable to someone else.
+                    </p>
+
+                    <p>
+                        As you grow older, I hope you give yourself
+                        permission to experience life at your own pace.
+                        You don't need to have everything figured out.
+                        You don't need to meet everyone's expectations.
+                        There is no perfect way to become an adult,
+                        and there is no deadline for becoming the person
+                        you dream of being.
+                    </p>
+
+                    <p>
+                        Dream without being afraid of how big those dreams
+                        are. Take chances on the things that matter to you.
+                        Celebrate your little victories. Allow yourself
+                        to change, to grow, and to discover new things
+                        about yourself.
+                    </p>
+
+                    <p>
+                        And someday, when you happen to come across this
+                        website again, I hope it brings back a smile.
+                        I hope you'll remember that someone took the time
+                        to create all of this simply because your
+                        eighteenth birthday deserved something special—
+                        and because you deserve to feel special, too.
+                    </p>
+
+                    <p>
+                        May the years ahead be kinder than you expect,
+                        brighter than you imagine, and filled with moments
+                        that make you grateful for the life you're building.
+                    </p>
+
+                    <p class="closing-highlight">
+                        You deserve to be celebrated, not just today,
+                        but in all the little moments in between.
+                    </p>
+
+                    <p>
+                        Happy 18th Birthday, Thea. ♡
+                    </p>
+
+                    <div class="closing-signature">
+
+                        <p>I Love You!! muah</p>
+
+                        <p>
+                            From someone who wanted to make this birthday
+                            a little more unforgettable. ♡
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- FINAL ENDING -->
+                <div class="closing-ending">
+
+                    <div class="closing-hearts" aria-hidden="true">
+                        ♡　✧　♡
+                    </div>
+
+                    <h3>
+                        THIS IS THE END OF THIS LITTLE WEBSITE.
+                    </h3>
+
+                    <p>
+                        But never the end of the love behind it.
+                    </p>
+
+                    <p class="closing-final">
+                        Happy 18th Birthday!
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             SCREEN 6: 18 JARS OF WISHES
+        ================================== -->
+
+        <section class="screen" id="jarsScreen" aria-labelledby="jarsTitle">
+
+            <div class="jars-card">
+
+                <div class="jar-decoration" aria-hidden="true">
+                    ✿　♡　✿
+                </div>
+
+                <p class="section-label">
+                    A GARDEN FULL OF LOVE
+                </p>
+
+                <h2 id="jarsTitle">
+                    18 Little Jars of Wishes
+                </h2>
+
+                <p class="jars-subtitle">
+                    Eighteen little jars, each holding a wish
+                    for the beautiful person you are.
+                </p>
+
+                <p class="jars-instruction">
+                    Pick a jar, open it, and discover a little wish
+                    made especially for you. ♡
+                </p>
+
+                <!-- JAR PROGRESS -->
+                <div class="jar-progress">
+
+                    <p>
+                        Jars opened:
+                        <span id="jarsOpenedCount">0</span> / 18
+                    </p>
+
+                    <div class="jar-progress-track">
+                        <div
+                            class="jar-progress-fill"
+                            id="jarProgressFill"
+                        ></div>
+                    </div>
+
+                </div>
+
+                <!-- TULIP GARDEN DECORATION -->
+                <div class="tulip-garden">
+
+                    <span class="garden-flower flower-one" aria-hidden="true">🌷</span>
+                    <span class="garden-flower flower-two" aria-hidden="true">🌷</span>
+                    <span class="garden-flower flower-three" aria-hidden="true">🌷</span>
+                    <span class="garden-flower flower-four" aria-hidden="true">🌷</span>
+                    <span class="garden-flower flower-five" aria-hidden="true">🌷</span>
+
+                </div>
+
+                <!-- 18 WISH JARS -->
+                <div class="jars-grid" id="jarsGrid">
+
+                    <button type="button" class="wish-jar" data-jar="1" data-wish="May this new chapter of your life bring you endless reasons to smile. May every day remind you how special and appreciated you truly are.">
+                        <span class="jar-number">01</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="2" data-wish="May you always find courage to chase the dreams you've been keeping in your heart. I hope you never stop believing in the beautiful things waiting for you.">
+                        <span class="jar-number">02</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="3" data-wish="May your days be filled with genuine laughter and people who make you feel at home. You deserve friendships and moments that bring warmth to your heart.">
+                        <span class="jar-number">03</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="4" data-wish="May life surprise you with opportunities you never imagined. I hope you have the courage to welcome every wonderful possibility that comes your way.">
+                        <span class="jar-number">04</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="5" data-wish="May you always remember that you are capable of achieving wonderful things. Never underestimate how far your determination and kindness can take you.">
+                        <span class="jar-number">05</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="6" data-wish="May your heart always find peace, especially on the days when life feels overwhelming. I hope you find comfort in knowing that brighter days are always possible.">
+                        <span class="jar-number">06</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="7" data-wish="May all the kindness you give to others find its way back to you. I hope the world gives you the same warmth you so freely share.">
+                        <span class="jar-number">07</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="8" data-wish="May you experience adventures that become stories worth telling for years. I hope your life is filled with beautiful places, unforgettable moments, and wonderful people.">
+                        <span class="jar-number">08</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="9" data-wish="May your prayers be answered in the most beautiful ways. Even when things take time, I hope you never lose hope in everything you're working toward.">
+                        <span class="jar-number">09</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="10" data-wish="May you always be surrounded by people who celebrate your victories and support you through challenges. You deserve people who appreciate you for exactly who you are.">
+                        <span class="jar-number">10</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="11" data-wish="May you never run out of reasons to be excited about tomorrow. I hope every new chapter brings something beautiful for you to look forward to.">
+                        <span class="jar-number">11</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="12" data-wish="May you continue growing into the person you've always dreamed of becoming. And through every change, may you never forget the wonderful person you already are.">
+                        <span class="jar-number">12</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="13" data-wish="May you collect countless memories that make your heart feel full. I hope there will always be something beautiful to remember and something exciting to experience.">
+                        <span class="jar-number">13</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="14" data-wish="May you always have the confidence to be yourself without feeling the need to change for anyone. The world is better with the genuine you in it.">
+                        <span class="jar-number">14</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="15" data-wish="May happiness find you in the simplest moments, from quiet mornings to unexpected laughter. I hope you learn to treasure the little things just as much as the big ones.">
+                        <span class="jar-number">15</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="16" data-wish="May this year be filled with lessons that help you grow and experiences that make you proud. Whatever comes, I hope you always give yourself credit for how far you've come.">
+                        <span class="jar-number">16</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="17" data-wish="May our friendship continue to grow through every season of life. I wish for more conversations, more laughter, and countless memories we can look back on someday.">
+                        <span class="jar-number">17</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                    <button type="button" class="wish-jar" data-jar="18" data-wish="Above everything else, may you always know how loved and appreciated you are. Happy 18th Birthday, Thea! I'm so grateful that I get to share this chapter of life with you.">
+                        <span class="jar-number">18</span>
+                        <span class="jar-icon" aria-hidden="true">🏺</span>
+                        <span class="jar-label">A LITTLE WISH</span>
+                        <span class="jar-status">OPEN ME ♡</span>
+                    </button>
+
+                </div>
+
+                <!-- WISH REVEAL AREA -->
+                <div
+                    class="wish-reveal"
+                    id="wishReveal"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    hidden
+                >
+
+                    <div class="wish-reveal-decoration" aria-hidden="true">
+                        ✿
+                    </div>
+
+                    <p class="wish-reveal-label" id="wishRevealNumber">
+                        A LITTLE WISH FOR YOU
+                    </p>
+
+                    <p class="wish-reveal-text" id="wishRevealText"></p>
+
+                    <p class="wish-reveal-heart" aria-hidden="true">
+                        ♡
+                    </p>
+
+                </div>
+
+                <!-- FINAL MESSAGE: APPEARS AFTER ALL 18 JARS -->
+                <div
+                    class="final-jar-message"
+                    id="finalJarMessage"
+                    aria-live="polite"
+                    hidden
+                >
+
+                    <div class="final-jar-decoration" aria-hidden="true">
+                        🌷　♡　🌷
+                    </div>
+
+                    <p class="section-label">
+                        YOU OPENED EVERY LITTLE WISH
+                    </p>
+
+                    <h2>
+                        Happy Birthday!
+                    </h2>
+
+                    <p>
+                        Thea, these eighteen jars may hold little wishes,
+                        but each one carries a big reminder of how much
+                        happiness I wish for you.
+                    </p>
+
+                    <p>
+                        As you begin this new chapter, I hope life gives
+                        you countless reasons to smile, dreams worth
+                        chasing, memories worth keeping, and people
+                        who make you feel loved.
+                    </p>
+
+                    <p>
+                        And no matter how many birthdays come and go,
+                        I hope you always remember that having you
+                        in my life is one of the sweetest gifts
+                        I could ever ask for.
+                    </p>
+
+                    <h3>
+                        Happy 18th Birthday, Thea! ♡
+                    </h3>
+
+                    <p class="final-jar-signature">
+                        With love, always.
+                    </p>
+
+                </div>
+
+                <p class="jars-ending">
+                    Eighteen wishes for eighteen beautiful years. ♡
+                </p>
+
+                <button type="button" class="back-button" data-back="cakeScreen">
+                    ← BACK TO THE SURPRISE
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         BACKGROUND MUSIC
+    ================================== -->
+
+    <video
+        id="birthdayMusic"
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+        tabindex="-1"
+        class="hidden-music"
+        disablepictureinpicture
+    >
+
+        <source
+            src="assets/music/birthday-song.mp4"
+            type="video/mp4"
+        >
+
+        Your browser does not support this video.
+
+    </video>
+
+</body>
+</html>
